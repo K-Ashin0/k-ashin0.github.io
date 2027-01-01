@@ -1,66 +1,130 @@
 @charset "UTF-8";
 
-/* 色を変えたいときは、ここだけ書き換えればOK */
+/* ---------- 色（変えたいときはここだけ） ---------- */
 :root {
-  --bg: #f3f6f5;
-  --text: #1b2a2f;
-  --sub: #53656b;
-  --line: #c3d0d0;
-  --accent: #0a6c74;
+  --bg: #ffffff;
+  --text: #43494d;
+  --sub: #646b70;
+  --line: #e6e9ea;
+  --accent: #217c99;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #142023;
-    --text: #e6eeee;
-    --sub: #a3b4b7;
-    --line: #37494d;
-    --accent: #6cc7cd;
-  }
+:root[data-theme="dark"] {
+  --bg: #1f2427;
+  --text: #dde2e4;
+  --sub: #a6afb3;
+  --line: #394146;
+  --accent: #71c5de;
 }
 
+/* ---------- 全体 ---------- */
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
-  font-size: 17px;
-  line-height: 1.85;
+  font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 20px;
+  line-height: 1.65;
 }
-a { color: var(--accent); text-underline-offset: 4px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-.page { max-width: 760px; margin: 0 auto; padding: 88px 24px 64px; }
-
-header { margin-bottom: 72px; }
-h1 { margin: 0 0 12px; font-size: clamp(40px, 9vw, 68px); line-height: 1.1; letter-spacing: -0.02em; }
-.lead { margin: 0; max-width: 34em; color: var(--sub); }
-
-/* 左の縦線と丸は、Gitの履歴（コミット）をイメージしたもの */
-section { position: relative; padding: 0 0 56px 40px; border-left: 2px solid var(--line); }
-section:last-of-type { border-left-color: transparent; padding-bottom: 0; }
-section::before {
-  content: "";
-  position: absolute;
-  left: -9px;
-  top: 8px;
-  width: 16px;
-  height: 16px;
-  border: 3px solid var(--accent);
-  border-radius: 50%;
+/* ---------- 上のメニュー ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
-h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.4; }
-h3 { margin: 0; font-size: 18px; }
-p { margin: 0 0 12px; }
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 36px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+.topbar a { padding: 4px 0; color: var(--text); text-decoration: none; }
+.topbar a:hover { color: var(--accent); }
+.topbar .site-name { margin-right: 32px; border-bottom: 2px solid var(--text); font-weight: 700; }
+#theme { display: grid; padding: 6px; border: 0; background: none; color: var(--text); cursor: pointer; }
+#theme svg { width: 20px; height: 20px; }
 
-.works { margin: 0; padding: 0; list-style: none; }
-.works li { padding: 18px 0; border-top: 1px solid var(--line); }
-.works p { margin: 4px 0 0; color: var(--sub); }
+/* ---------- 左右の2段組み ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 760px);
+  gap: 60px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
 
-footer { margin-top: 72px; color: var(--sub); font-size: 14px; }
+/* ---------- 左のプロフィール ---------- */
+.profile { position: sticky; top: 96px; align-self: start; font-size: 14px; }
+.avatar {
+  display: block;
+  width: 180px;
+  height: 180px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile p { margin: 0; }
+.profile .name { margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.profile .role { margin-top: 6px; color: var(--sub); }
+.links { margin: 18px 0 0; padding: 0; list-style: none; }
+.links li { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+.links svg { flex: none; width: 15px; height: 15px; }
+.links a { color: inherit; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
 
-@media (max-width: 520px) {
-  .page { padding-top: 56px; }
-  section { margin-left: 8px; padding-left: 26px; }
+/* ---------- 本文 ---------- */
+section { scroll-margin-top: 80px; }
+h1, h2, h3, h4 { line-height: 1.35; }
+h1 { margin: 0 0 8px; font-size: 42px; }
+h2 { margin: 48px 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 30px; color: #71579f; }
+h3 { color: #71579f; font-size: 24px; }
+main p { margin: 0 0 20px; }
+.interests { margin: 0; padding-left: 40px; font-weight: 700; }
+.interests li { margin-bottom: 8px; }
+.title { color:#43494d}
+
+/* 論文・発表・経歴の1件ぶん */
+.entry { margin-bottom: 32px; }
+.entry h3, .entry h4 { margin: 0 0 6px; font-size: 20px; }
+.entry p { margin: 0 0 4px; font-size: 18;}
+.entry .venue { font-style: italic; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+.buttons a {
+  padding: 1px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  text-decoration: none;
+}
+.buttons a:hover { background: var(--accent); color: var(--bg); }
+.cv-label { margin: 28px 0 14px; font-size: 20px; }
+
+/* ---------- 一番下 ---------- */
+footer { border-top: 1px solid var(--line); color: var(--sub); font-size: 14px; }
+footer p { max-width: 1280px; margin: 0 auto; padding: 24px 20px; }
+
+/* ---------- スマホ・狭い画面 ---------- */
+@media (max-width: 860px) {
+  .topbar { position: static; }
+  .topbar-inner { gap: 4px 20px; }
+  .topbar .site-name { margin-right: 8px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 24px; }
+  .profile { position: static; display: flex; align-items: center; gap: 18px; }
+  .avatar { width: 84px; height: 84px; padding: 3px; }
+  .profile .name { margin-top: 0; }
+  .profile .role { margin-top: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -3,51 +3,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>K-Ashino | Portal</title>
-  <meta name="description" content="K-Ashin0のポートフォリオサイトです。">
+  <title>Kosuke ASHINO | Portal</title>
+  <meta name="description" content="Portal site of Kosuke Ashino, a Ph.D. student of the Naoki Kamiya Lab at Aichi Prefectural University, featuring research, publications, and presentations.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
 
-    <header>
-      <h1>作成中</h1>
-      <!-- ▼ひとこと紹介を書き換える -->
-      <p class="lead">ポートフォリオとして活用してく予定です，</p>
-    </header>
+  <!-- ========== 上のメニュー ========== -->
+  <header class="topbar">
+    <nav class="topbar-inner" aria-label="メニュー">
+      <a class="site-name" href="#top">Welcome</a>
+      <a href="#publications">Publications</a>
+      <a href="#presentations">Presentations</a>
+      <a href="#cv">CV</a>
+      <button id="theme" type="button" aria-label="明るい表示と暗い表示を切り替える">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </header>
 
-    <main>
-      <section>
-        <h2>自己紹介</h2>
-        <!-- ▼専門や興味のあることを書く -->
-        <p>はじめまして。このサイトはGitHub Pagesで公開しています。詳しい自己紹介は準備中です。</p>
-      </section>
+  <div class="layout">
 
-      <section>
-        <h2>作品</h2>
-        <ul class="works">
-          <!-- ▼作品を増やすときは、<li>から</li>までをコピーして貼り付ける -->
+    <!-- ========== 左のプロフィール ========== -->
+    <aside class="profile">
+      <!-- 画像はGitHubのアイコン。写真にするなら photo.jpg を同じフォルダに置いて src="photo.jpg" にする -->
+      <img class="avatar" src="./K-Ashin0.png" alt="K. Ashino's avatar" width="180" height="180">
+      <div class="profile-text">
+        <p class="name">Kosuke ASHINO</p>
+        <p class="role">Ph.D. Student</p>
+        <ul class="links">
           <li>
-            <h3><a href="https://github.com/K-Ashin0/k-ashin0.github.io">このサイト</a></h3>
-            <p>HTMLとCSSで作り、GitHubで履歴を管理しています。</p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            Nagakute, Japan
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 2 7v2h20V7zM4 11h3v7H4zm6.5 0h3v7h-3zM17 11h3v7h-3zM2 20h20v2H2z"/></svg>
+            Aichi Prefectural Univ.
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg>
+            <a href="https://github.com/K-Ashin0">GitHub</a>
           </li>
         </ul>
+      </div>
+    </aside>
+
+    <!-- ========== 右の本文 ========== -->
+    <main>
+        <section id="top">
+            <h1>Kosuke ASHINO, M.Sc.</h1>
+            <h2>About me</h2>
+            <p>I am a Ph.D. student of the <a href="https://sites.google.com/site/nkamapu/">Naoki KAMIYA Lab</a> at Aichi Prefectural University.</p>
+            <h3>Research interests</h3>
+            <p>My research interests include below keywords.</p>
+            <ul>
+                <li>Image Recognition</li>
+                <li>Medical Image Processing</li>
+                <li><strong>Computer-aided Diagnosis (CAD)</strong></li>
+                <li>Artificial Intelligence & Deep Learning</li>
+            </ul>
+
+            <p>
+                Specifically, I work on the three-dimensional (3D), automatic segmentation of site-specific skeletal muscles in body CT images.
+            </br>I am also currently involved in a research project that applies image analysis techniques used in CAD to the humanities, with the aim of analyzing papermaking methods non-destructively.
+            </p>
+            <p><strong>※ 講義に関するお知らせなどは，<a href="">こちらのサイト</a>をご参照ください．</strong></p>
+        </section>
+
+        <section id="publications">
+            <h2>Selected publications</h2>
+            <article class="entry">
+                <h3 class="title">Site-specific Segmentation of Skeletal Muscles in Body CT Images via Comprehensive Muscular Consideration</h3>
+                <p>&mdash; <strong>K. Ashino</strong>, N. Kamiya, X. Zhou, H. Kato, T. Hara and H. Fujita</p>
+                <p class="venue">
+                    Japanese Journal of Radiological Technology, Vol. 82, No. 4, Art. ID: 26-1594, Apr. 2026.
+                    <br>DOI: <a href="https://doi.org/10.6009/jjrt.26-1594">10.6009/jjrt.26-1594</a>
+                </p>
+                <p class="buttons">
+                    <a href="https://www.jstage.jst.go.jp/article/jjrt/82/4/82_26-1594/_pdf/-char/en">Paper</a>
+                </p>
+            </article>
+            <article class="entry">
+                <h3 class="title">Joint Segmentation of Sternocleidomastoid and Skeletal Muscles in Computed Tomography Images Using a Multiclass Learning Approach</h3>
+                <p>&mdash; <strong>K. Ashino</strong>, N. Kamiya, X. Zhou, H. Kato, T. Hara and H. Fujita</p>
+                <p class="venue">
+                    Radiological Physics and Technology, Vol. 17, PP. 854-861, Sep. 2024.
+                    <br>DOI: <a href="https://doi.org/10.1007/s12194-024-00839-1">10.1007/s12194-024-00839-1</a>
+                </p>
+                <p class="buttons">
+                    <a href="https://link.springer.com/content/pdf/10.1007/s12194-024-00839-1.pdf">Paper</a>
+                </p>
+            </article>
+            <article class="entry">
+                <h3 class="title">CycleGAN-Based Translation of Digital Camera Images into Confocal-like Representations for Paper Fiber Imaging: Quantitative and Grad-CAM Analysis</h3>
+                <p>&mdash; N. Kamiya, <strong>K. Ashino</strong>, Y. Hosokawa and K. Shibazaki</p>
+                <p class="venue">
+                    Applied Sciences, Vol. 16, No. 2, Art. ID: 814, Jan. 2026.
+                    <br>DOI: <a href="https://doi.org/10.3390/app16020814">10.3390/app16020814</a>
+                </p>
+                <p class="buttons">
+                    <a href="https://www.mdpi.com/2076-3417/16/2/814/pdf">Paper</a>
+                </p>
+            </article>
+            <!--
+                <h3 class="title">【論文タイトル】</a></h3>
+                <p><strong>【自分の名前】</strong>, 【共著者】</p>
+                <p class="venue">【雑誌名】, vol. 0, no. 0, pp. 0-0, 【年】.</p>
+                <p class="buttons">
+                    <a href="#publications">Paper</a>
+                    <a href="#publications">Code</a>
+                </p>
+                </article>
+            -->
+        </section>
+
+      <section id="presentations">
+        <h2>Selected presentations</h2>
+        <article class="entry">
+          <h3 class="title">【発表タイトル】</h3>
+          <p><strong>【自分の名前】</strong>, 【共同発表者】</p>
+          <p class="venue">【学会名】, 【開催地】, 【年】.（口頭発表）</p>
+        </article>
       </section>
 
-      <section>
-        <h2>研究</h2>
-        <!-- ▼公開してよい内容だけを書く（テーマ、発表、論文など） -->
-        <p>準備中です。</p>
-      </section>
+        <section id="cv">
+            <h2>Curriculum vitae</h2>
+            
+            <h3>Education</h3>
+            <article class="entry">
+                <h4>&lbrack;Doctoral program&rbrack; Apr. 2026 &ndash; Present</h4>
+                <p>Graduate School of Information Science and Technology, <br>Aichi Prefectural University, Aichi, Japan</p>
+                <p>Laboratory: <a href="https://sites.google.com/site/nkamapu/">Naoki KAMIYA Lab</a> &lpar;Oct. 2022 &ndash; &rpar;</p>
+            </article>
+            <article class="entry">
+                <h4>&lbrack;Master's program&rbrack; Apr. 2024 &ndash; Mar. 2026</h4>
+                <p>Graduate School of Information Science and Technology, <br>Aichi Prefectural University, Aichi, Japan</p>
+                <p><strong>Master of Science (M.Sc.)</strong> in Information Science and Technology</p>
+            </article>
+            <article class="entry">
+                <h4>&lbrack;Bachelor's program&rbrack; Apr. 2020 &ndash; Mar. 2024</h4>
+                <p>School of Information Science and Technology, <br>Aichi Prefectural University, Aichi, Japan</p>
+                <p><strong>Bachelor of Science (B.Sc.)</strong> in Information Science and Technology</p>
+            </article>
 
-      <section>
-        <h2>リンク</h2>
-        <p><a href="https://github.com/K-Ashin0">GitHub（K-Ashin0）</a></p>
+            <h3>Teaching experience</h3>
+            <article class="entry">
+                <h4>&lbrack;Part-time lecturer&rbrack; Oct. 2026 &ndash; Present</h4>
+                <p>Faculty of International Studies, Ohka Gakuen University, Aichi, Japan</p>
+                <p><strong>Subject:</strong> Computer I</p>
+            </article>
+            <article class="entry">
+                <h4>&lbrack;Part-time lecturer&rbrack; Oct. 2026 &ndash; Present</h4>
+                <p>Department of Liberal Arts, Nagoya College, Aichi, Japan</p>
+                <p><strong>Subject:</strong> Web Programming</p>
+            </article>
+            <article class="entry">
+                <h4>&lbrack;Part-time lecturer&rbrack; Apr. 2026 &ndash; Present</h4>
+                <p>School of Sport and Health Science, Tokai Gakuen University, Aichi, Japan</p>
+                <p><strong>Subjects:</strong> Information Literacy A, Information Literacy B</p>
+            </article>
+        </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <!-- メールアドレスを載せるなら、迷惑メール対策に「name [at] example.com」の形がおすすめ -->
+        <h3>Laboratory</h3>
+        <p>
+            Graduate School of Informationnal Science and Technology, Aichi Prefectural University
+         <br>Naoki KAMIYA Lab. (C307), 1522-3 Ibaragabasama, Nagakute-shi, Aichi, 480-1198, JAPAN
+        </p>
+        <p><a href="https://github.com/K-Ashin0">GitHub</a></p>
       </section>
     </main>
-
-    <footer>© 2027 K-Ashin0</footer>
-
   </div>
+
+  <footer>
+    <p>© 2027 K-Ashin0. Layout inspired by <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>.</p>
+  </footer>
+
+  <!-- 明るい/暗い表示の切り替え -->
+  <script>
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = saved || (prefersDark ? "dark" : "light");
+
+    document.getElementById("theme").addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    });
+  </script>
 </body>
 </html>
